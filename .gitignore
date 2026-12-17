@@ -1,0 +1,11 @@
+# Never commit anything pulled from a phone or a ROM
+work*/
+*.img
+*.pol
+*.zip
+*.apk
+*.log
+*.br
+*.dat
+*.bin
+__pycache__/
