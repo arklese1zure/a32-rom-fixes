@@ -6,6 +6,9 @@ turning encryption back on, making SELinux enforcing, and fixing two bugs that s
 
 Tested on one phone: an SM-A325M on `lineage-24.0-20261013-UNOFFICIAL-a32`.
 
+The ROM is [LineageOS 24.0 for Galaxy A32 4G](https://xdaforums.com/t/rom-17-unofficial-lineageos-24-0-for-galaxy-a32-4g.4804886/)
+by _Vigus_. This repo isn't affiliated with it: report problems caused by these patches here, not in that thread.
+
 **Every ROM update removes these fixes. Reapply them before the first boot after flashing.**
 
 ## What gets fixed
@@ -44,6 +47,8 @@ Trade-off: no global IPv6 on Wi-Fi, so IPv6-only Wi-Fi networks won't work. Mobi
 - **A backup of every partition, checked by hash and stored off the phone.** `nvram`, `nvdata`, `nvcfg`, `protect1`,
   `protect2`, `efs` and `sec_efs` hold the IMEI and calibration, and can't be replaced. Never share them.
 - Don't use `adb exec-out su -c dd` for backups: it can corrupt binaries. Write to a file, `adb pull` it, compare hashes.
+- The right bootloader for the ROM. Its thread lists A325F: `A325FXXSCDYB2`, A325M: `A325MUBSBDYC2`, A325N: `A325NKSS9DYA1`,
+  and says it won't boot on others.
 - Never flash SM-A325F firmware on an SM-A325M, even though the ROM identifies itself as an A325F.
 
 ## Clean install
@@ -129,9 +134,27 @@ If the policy doesn't compile, a rule in `sepolicy/a32-fixes.cil` probably now e
 ## Known issues, not fixed here
 
 - Fingerprint enrolment fails (`BAD_QUALITY`). Not caused by SELinux.
+- Bluetooth audio: others report no sound and `android.hardware.audio.service` crashing (`length_error`, "vector") on this
+  ROM build. Not checked here. LibrA says it fixes this.
+- The ultra-wide camera is reported not to work in this ROM build. LibrA says it fixes this too.
 - A few harmless denials remain at boot (NFC, Wi-Fi and Bluetooth version properties).
 
 ## Testing the repo
 
 `tests/known-good.sh ROM.zip` rebuilds the patches from the stock zip and compares them with the build tested on the phone.
 The `extract` command does the same for a new ROM, so you can see whether the fixes still fit before flashing.
+
+## Credits
+
+- **_Vigus_** for the LineageOS 24.0 port these patches apply to, and the
+  [samsung-mt6768-aosp](https://github.com/samsung-mt6768-aosp) source trees.
+- **AndroidHQ254**, whose LineageOS 21 trees that port is based on, and everyone else credited in the ROM thread.
+- **Kikoulouche** for [LibrA](https://github.com/Kikoulouche/LibrA-a32), which got this ROM running with SELinux enforcing first.
+  Its patch was a reference here. The rules in this repo were written separately from this phone's denial logs; one
+  (`kernel` reading `sysfs_sensor`) is the same in both.
+- The **LineageOS** project.
+
+## Licence
+
+GPL-2.0-only, see [LICENSE](LICENSE). It covers the contents of this repo, not the ROM, its source trees or Samsung's
+proprietary files, which keep their own licences and aren't included here.

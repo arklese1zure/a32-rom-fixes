@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-only
 """Patch LineageOS for the Galaxy A32 4G: encryption, SELinux enforcing, single-SIM radio, IPv6.
 
 Works on partition images, writes only the 4 KiB blocks that change, and checks

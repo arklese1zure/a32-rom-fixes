@@ -1,3 +1,4 @@
+; SPDX-License-Identifier: GPL-2.0-only
 (type hal_hyper_service)
 (roletype object_r hal_hyper_service)
 (allow hal_hyper_default hal_hyper_service (service_manager (add find)))

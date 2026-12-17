@@ -1,4 +1,5 @@
 #!/system/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
 # Runs ON THE PHONE (Android booted, root adb). Rebuilds the full policy from the
 # ROM's own CIL files plus a32-fixes.cil. neverallow checks stay enabled.
 # usage: compile.sh <fixes.cil> <output.pol>

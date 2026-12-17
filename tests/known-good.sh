@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
 # Rebuild the patches from the stock ROM zip and compare with the hashes of the
 # build that was tested on a real phone. Doesn't need a phone, except for stage 2's policy.
 # usage: tests/known-good.sh lineage-24.0-20261013-UNOFFICIAL-a32.zip [policy-work-folder]
