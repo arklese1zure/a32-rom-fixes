@@ -1,7 +1,8 @@
-# Galaxy A32 4G fixes for LineageOS
+# a32-rom-fixes
 
-Patches for the unofficial LineageOS builds for the Samsung Galaxy A32 4G (`a32`, MediaTek Helio G80).
-They turn encryption back on, make SELinux enforcing, and fix two bugs that showed up along the way.
+Tools and notes for fixing common problems with custom ROMs on the Samsung Galaxy A32 4G (`a32`, MediaTek Helio G80).
+So far they cover the unofficial LineageOS builds:
+turning encryption back on, making SELinux enforcing, and fixing two bugs that showed up along the way.
 
 Tested on one phone: an SM-A325M on `lineage-24.0-20261013-UNOFFICIAL-a32`.
 
